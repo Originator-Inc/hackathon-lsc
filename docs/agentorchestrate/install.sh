@@ -28,7 +28,9 @@
 #   LSC_EXPERT_NETWORK=yes|no  answer to the optional Expert Network question, skips it.
 #   LSC_LINKEDIN     LinkedIn profile address for an Expert Network member, skips that prompt.
 #   LSC_EVENT_CODE   event code from the organisers, skips the code prompt.
-#   LSC_ACCEPT_TERMS=yes  accept TERMS.md without a prompt, for tests and machines without a terminal.
+#   LSC_ACCEPT_TERMS=yes  accept TERMS.md without a prompt. The download page's install line sets it, the participant ticked the terms there.
+#   LSC_IDENTITY     identity token from the download page's registration. Stored with the consent record,
+#                    uploaded beside every part. The download page's install line sets it with the values above.
 #   LSC_UPLOAD       upload target for lsc init, an absolute folder. An S3 target comes from the bundled key.
 #   LSC_SKIP_KEY=1     store no upload key, skips step 6. Capsules then stay on this machine.
 #   LSC_SKIP_CODEX=1   leave the Codex hooks file alone, skips step 7.
@@ -39,12 +41,12 @@ set -eu
 
 # BUILD VALUES
 base=${LSC_BASE_URL:-https://originator-inc.github.io/hackathon-lsc/agentorchestrate}
-version=0.7.8-hackathon.14
-sums="a9bad5284bc6416d30cd4fcc000dc8208a5625ecbf66ce6e41b24f8c73020f50 lsc-0.7.8-hackathon.14-app.sealed
-a7c0ee9c063be5ab829bcc2d29160c19bd081b47fe95f07766197c2b8edd8000 lsc-0.7.8-hackathon.14-darwin-arm64.tar.gz
-4b4f311249b1f24b80652789bcf22f347de105211c6a3fa2d6d2f96a6a651d05 lsc-0.7.8-hackathon.14-darwin-x64.tar.gz
-9347e01fa6ffda4d2ec975f0d44c1d46a4dbed1d1eafbd7b768a23616ca86efb lsc-0.7.8-hackathon.14-linux-x64.tar.gz
-9c1720745068013608d2f5373d40016b4eaa3b68ad739819c6c5a2d75182d505 lsc-0.7.8-hackathon.14-linux-arm64.tar.gz
+version=0.7.8-hackathon.15
+sums="f82326a4b0ad7e38342ce186f7936ab928fe881938acf37c589ce7b22f014fb0 lsc-0.7.8-hackathon.15-app.sealed
+922f29c6b982c211d220122b068eb1474ea5b667c0454e90604fe29f67509404 lsc-0.7.8-hackathon.15-darwin-arm64.tar.gz
+a67d94908b0a25e3896b6575beb4a6e1dc5aa0776b0cff9c51e383872e3131a7 lsc-0.7.8-hackathon.15-darwin-x64.tar.gz
+46ee4bd0b14ee87317bf100b3f54071650a806c0d734d5ba3f28b6003801952d lsc-0.7.8-hackathon.15-linux-x64.tar.gz
+6b82ce5165e8433e5181a382b84503f344b11e0e3362f6fcee2649156539e93d lsc-0.7.8-hackathon.15-linux-arm64.tar.gz
 "
 event_during="the agent-orchestrate-hackathon"
 # END BUILD VALUES
@@ -346,6 +348,7 @@ fi
 set -- --participant "$participant"
 # Shell capture is on by default since 0.8.2, the terms cover it.
 if [ -n "$linkedin" ]; then set -- "$@" --opt-in shell,expert-network --linkedin "$linkedin"; else set -- "$@" --opt-in shell; fi
+[ -n "${LSC_IDENTITY:-}" ] && set -- "$@" --identity "$LSC_IDENTITY"
 [ -n "${LSC_UPLOAD:-}" ] && set -- "$@" --upload "$LSC_UPLOAD"
 # lsc init explains where capsules go. The terms said it already, so its output goes to a log, shown on failure.
 "$app/bin/lsc" init "$@" --yes </dev/null >"$home/init.log" 2>&1 || { cat "$home/init.log" >&2; die "consent record not written, run the installer again"; }
