@@ -67,19 +67,12 @@
   ol.steps li:first-child { border-top: 0; }
   ol.steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 15px; font-family: var(--mono); font-size: .8rem; color: var(--primary); }
   ol.steps strong { color: var(--fg); font-weight: 600; }
+  ol.steps li.warn { margin: 4px 0; padding-right: 14px; border: 1px solid rgb(245 158 11 / 55%); border-radius: 12px; background: rgb(245 158 11 / 7%); }
+  ol.steps li.warn + li { border-top: 0; }
+  ol.steps li.warn::before { left: 14px; color: var(--amber); }
+  ol.steps li.warn strong { color: var(--amber); }
+  .note { margin: 28px 0 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--primary); color: var(--soft); font-size: .95rem; }
   code.inline { white-space: nowrap; font-family: var(--mono); font-size: .88em; padding: 1px 6px; border-radius: 6px; background: rgb(250 250 250 / 7%); box-shadow: inset 0 0 0 1px var(--border); color: var(--fg); }
-  .callout { margin: 16px 0; padding: 18px 22px; border-radius: 12px; border: 1px solid; }
-  .callout h3 { margin: 0 0 8px; font-size: 1.05rem; }
-  .callout p { margin: 6px 0; color: var(--soft); }
-  .callout.key { background: rgb(112 195 255 / 7%); border-color: rgb(112 195 255 / 60%); box-shadow: 0 8px 28px -12px rgb(112 195 255 / 40%); }
-  .callout.key h3 { color: var(--primary); }
-  .callout.warn { background: rgb(245 158 11 / 7%); border-color: rgb(245 158 11 / 55%); }
-  .callout.warn h3 { color: var(--amber); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  .card { display: block; padding: 18px 20px; border-radius: 12px; background: rgb(28 30 34 / 60%); box-shadow: inset 0 0 0 1px var(--border); color: var(--soft); }
-  a.card:hover { text-decoration: none; box-shadow: inset 0 0 0 1px var(--primary); }
-  .card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--fg); }
-  .card p { margin: 0; font-size: .95rem; }
   footer { margin-top: 56px; color: var(--muted); font-size: .9rem; }
   @media (max-width: 560px) { .command { flex-direction: column; align-items: stretch; } }
   /* Registration form. */
@@ -109,7 +102,7 @@
 <main>
   <div class="eyebrow">agent-orchestrate-hackathon</div>
   <h1>Record your agent <span class="accent">sessions</span></h1>
-  <p class="lede">Register here, then run one command. Local session capture records your Claude Code and Codex sessions on this machine and uploads each turn to Originator after it ends.</p>
+  <p class="lede">Register, run one command, then work as usual. Your Claude Code and Codex sessions on this machine get recorded.</p>
 
   <ul class="facts">
     <li><b>macOS</b>Apple Silicon and Intel</li>
@@ -152,25 +145,14 @@
       <button class="copy" type="button">Copy</button>
     </div>
     <ol class="steps">
-      <li><strong>Paste it in a terminal</strong> on the machine where your agent runs, your laptop or a VM. It carries your registration, so it asks nothing.</li>
-      <li><strong>Start a new session.</strong> The next steps open in your browser. Sessions that were already open stay unrecorded.</li>
+      <li><strong>Paste it in a terminal</strong> on the machine where your agent runs, your laptop or a VM. It asks nothing.</li>
+      <li><strong>Start a new session.</strong> Sessions that were already open don't count. The next steps open in your browser.</li>
+      <li class="warn"><strong>Using Codex? Approve the hooks.</strong> Codex CLI, run <code class="inline">/hooks</code> inside <code class="inline">codex</code> and trust the lsc hooks. Codex app, select Review hooks in the composer. Until then Codex sessions don't count.</li>
+      <li><strong>Check anytime.</strong> <code class="inline">lsc status</code> lists your recorded sessions. <code class="inline">lsc uninstall</code> stops recording.</li>
     </ol>
   </div>
 
-  <div class="callout key">
-    <h3>Only sessions on this machine count</h3>
-    <p>Claude Code (terminal or the Code tab of the Claude app) and Codex (CLI or app) on the machine where you install. Cloud sessions, Claude chats, Cowork and other agents such as Cursor are not recorded and do not count.</p>
-  </div>
-  <div class="callout warn">
-    <h3>Codex users, trust the hooks first</h3>
-    <p>Codex CLI, start <code class="inline">codex</code>, run <code class="inline">/hooks</code> and trust the lsc hooks. Codex app, select Review hooks in the composer. Until then Codex sessions do not count.</p>
-  </div>
-
-  <h2>More</h2>
-  <div class="cards">
-    <a class="card" href="https://session-upload.originator.inc/hackathon/upload"><h3>Did not install?</h3><p>Upload your Claude Code and Codex sessions on the upload page with the event code.</p></a>
-    <div class="card"><h3>Check and stop</h3><p><code class="inline">lsc status</code> shows every recorded session. <code class="inline">lsc uninstall</code> stops recording and removes it.</p></div>
-  </div>
+  <p class="note">Only Claude Code and Codex on the machine where you install count. Cloud sessions, Claude chats, Cowork, Cursor and other agents don't. Can't install? <a href="https://session-upload.originator.inc/hackathon/upload">Upload your sessions</a> with the event code.</p>
 
   <footer>Local session capture by Originator, for the agent-orchestrate-hackathon.</footer>
 </main>

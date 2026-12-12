@@ -49,6 +49,12 @@
   .callout.key h3 { color: var(--primary); }
   .callout.warn { background: #f59e0b14; border-color: #f59e0b99; }
   .callout.warn h3 { color: #fbbf24; }
+  ol.next { list-style: none; counter-reset: step; margin: 8px 0 0; padding: 0; }
+  ol.next li { counter-increment: step; position: relative; padding: 16px 18px 16px 3.4rem; margin: 10px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: #d4d4d8; }
+  ol.next li:before { content: counter(step); position: absolute; left: 18px; top: 15px; font: 600 19px/1.3 "Google Sans Code", ui-monospace, Menlo, monospace; color: var(--primary); }
+  ol.next strong { color: var(--fg); }
+  ol.next li.warn { background: #f59e0b14; border-color: #f59e0b99; }
+  ol.next li.warn:before, ol.next li.warn strong { color: #fbbf24; }
   .note { border-left: 3px solid var(--primary); padding: 4px 0 4px 16px; color: #d4d4d8; margin: 20px 0; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
   th { text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--dim); font-weight: 400; padding: 10px 12px; border-bottom: 1px solid var(--line); }
