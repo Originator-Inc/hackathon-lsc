@@ -120,7 +120,6 @@
   <form class="register" id="register" novalidate>
     <div class="row">
       <label class="field"><span>Email you registered for the hackathon with</span><input id="email" type="email" autocomplete="email" required></label>
-      <label class="field"><span>Email again</span><input id="email2" type="email" autocomplete="email" required></label>
     </div>
     <label class="field"><span>Event code from the organisers</span><input id="code" type="text" autocomplete="off" required></label>
     <div class="consent">
@@ -192,11 +191,10 @@
   $("register").addEventListener("submit", async event => {
     event.preventDefault()
     error.hidden = true
-    const email = $("email").value.trim().toLowerCase(), email2 = $("email2").value.trim().toLowerCase(), code = $("code").value.trim()
+    const email = $("email").value.trim().toLowerCase(), code = $("code").value.trim()
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter your email.")
     // Registration takes only letters, digits, dots and hyphens around the @ (FAC-4646), so no two emails share an upload folder.
     if (!/^[a-z0-9-][a-z0-9.-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) return fail("Use an email with only letters, digits, dots and hyphens, not starting with a dot. Addresses with + or _ cannot register, use another address.")
-    if (email !== email2) return fail("The two emails differ.")
     if (!code) return fail("Enter the event code the organisers gave you.")
     if (!$("terms").checked) return fail("Tick the terms to register.")
     let linkedin
