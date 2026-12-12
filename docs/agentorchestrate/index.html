@@ -128,7 +128,7 @@
         <dt>Recorded</dt><dd>Every Claude Code and Codex session you start from now on, until you uninstall lsc. That covers the transcript, snapshots of the project folder, files outside the project that the agent read, wrote or named, folders on servers it reached over ssh, big files such as datasets and model weights, commands you type in zsh inside the project, and your agent setup such as CLAUDE.md, skills and settings. Agent commands run traced, so lsc sees which files they open.</dd>
         <dt>Never recorded</dt><dd>Your home folder as a whole, ~/.ssh, ~/.aws, keychains, browser profiles and password managers. Secrets inside the project get masked.</dd>
         <dt>Where it goes</dt><dd>Your machine first, then Originator's private storage after each turn.</dd>
-        <dt>Used for</dt><dd>Your leaderboard score. Once anonymised, Originator and its research partners use it to study coding agents and build evaluations. The maker of the model, such as Anthropic or OpenAI, may also train on it.</dd>
+        <dt>Used for</dt><dd>Your leaderboard score. Originator owns the recordings, you keep your project and code. Once anonymised, Originator and its research partners use them to study coding agents and build evaluations, and Originator may sell or license them to AI labs, who may train and evaluate models on them.</dd>
         <dt>Leaderboard</dt><dd>Shows a random name and your score, never your email or your sessions. agent-orchestrate gets your email and scores for prizes.</dd>
         <dt>Expert Network</dt><dd>Optional. If you join, your LinkedIn goes with your email, and Originator shares your name and job title with AI labs.</dd>
         <dt>How to stop</dt><dd>Run lsc uninstall. Add --purge to delete the data on this machine too.</dd>
@@ -177,7 +177,7 @@
 </main>
 <script>
   const REGISTER_URL = "https://session-upload.originator.inc/hackathon/register/api/register"
-  const TERMS_SHA256 = "0e72247b039522d34f2fdabaae77708405c399b35b668baff57889bfacb539b9"
+  const TERMS_SHA256 = "9f4d60c155a9ae826460301b07977def56ceb26db6f5f2fc88d671b1a264fda9"
   const BASE = "https://originator-inc.github.io/hackathon-lsc/agentorchestrate"
   const $ = id => document.getElementById(id)
   const network = $("network"), linkedinField = $("linkedin-field"), error = $("error"), submit = $("submit")
@@ -194,6 +194,8 @@
     error.hidden = true
     const email = $("email").value.trim().toLowerCase(), email2 = $("email2").value.trim().toLowerCase(), code = $("code").value.trim()
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter your email.")
+    // Registration takes only letters, digits, dots and hyphens around the @ (FAC-4646), so no two emails share an upload folder.
+    if (!/^[a-z0-9-][a-z0-9.-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) return fail("Use an email with only letters, digits, dots and hyphens, not starting with a dot. Addresses with + or _ cannot register, use another address.")
     if (email !== email2) return fail("The two emails differ.")
     if (!code) return fail("Enter the event code the organisers gave you.")
     if (!$("terms").checked) return fail("Tick the terms to register.")
@@ -218,6 +220,7 @@
     if (answer.status === 401) return fail("That event code does not open a hackathon that is running.")
     if (answer.status === 409) return fail("The terms changed. Reload this page and register again.")
     if (answer.status === 429) return fail("Too many tries. Wait a minute and try again.")
+    if (answer.status === 400) return fail("Registration refused this email. Use one with only letters, digits, dots and hyphens.")
     if (!answer.ok) return fail("Registration failed. Try again in a minute.")
     const body = await answer.json()
     const env = ["LSC_IDENTITY=" + quote(body.identity), "LSC_PARTICIPANT=" + quote(body.email ?? email), "LSC_EXPERT_NETWORK=" + (network.checked ? "yes" : "no")]
