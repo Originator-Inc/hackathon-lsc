@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<!-- Download page of one hackathon build of lsc. package/build.sh fills the event, base url and icon marks and writes dist/index.html. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local session capture, Originator test hackathon</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAADAFBMVEVMaXEVP3wffueXu8pgqfdWirjZ+P4GBgsiOEgYOGRJvPar5Pp32vBQrPlIk/iMzNchgvouoPgVZuYRZ7QYlNk5kMUPRpWq6fPV9/jm8fIueZZIqd4NN3YuceMSUrk1hKEDVvx7xf538f8uibQQPXln5/vP+v7N8PjR5+wwlefx/f4zm+1blbGH8v5rmbI4drSOqreg8OB12/K52s3C5u89ntkAQ3wASYAAQXMAM2wANnAAMmkBQXgAN2wAPXAAQIUALmUAhr4AMn8AM4wAMnAAPpMATnAAMYYAPoAAPXQAMmUAT4wAOXAARm8AL18ANHUCbq0AOXMAPGsBV50AOogANpQANHoBOXcAUYQAPXcAPowAOq0AR3cBSIgAN5wAgsIBTJ4AOaYAg7YAXp4Cb7YAVZUCRo8AQm0AkMUBVY8AOIEAjb4BXIwAOGgAergBTpYAn88BibcASJcAru+E2/+66f8CWoTi/P8EZYUBQZgAPHsAseIAQMsDpNUAn+YAeMECT3cBeKaS4P8BktcAntsARKADxPcAt+oAOaE8suKg4/8ATqcAqd0Avu8KzP4AUX4GX5Rw1v8AZ48AVqwAic0AQqkAWHcBqeMBmM33//8CYKQAkc9f1P3K9P4DULUAI2IAbKUAmMUCZq420v4fa50gf64AOWQCaJ4EYnjS+/4ulrkAQ7k+n8oAfstP0f0gzv8tdNd42v8GvPpLp/EKhaQAK1c+htEuuf0NctoETd+T0/Ahfb8XVJwAKXoEX7ZGyv8FbJUtkuQUUqkEbsMBdIlHl+Os7v8HVcAugr8BRGUjkcgDHEdo1v8AdpUhoeIAN74yi/kFVM8wa6/E6vcMZctlyfUAIWwAb38CkuUga8VgtvEXnvpbo8Q4c/dmv9waaK0DhpFOibmz+P0/grhbo90AdvFYyv8fuO0AMZgAPbdv0/GW8/cfaPdV5v5OtcNelf15p+Cd0eQDR/YXT34WdcVbrtAtsM8ZvNkxvLYTfq8/mLUtoqKem744d6EA6cEByLDh3tzkAAAA3nRSTlMAJ/oq/hn5AQQT/v6t1vxU/v3+0f5CsrNVjjCuRp6J/fv+9WR5zdi0fsvF7lnla8Zjhnr+xen///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5EApKeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAKz0lEQVR42u3Xd1Ba6RYAcGNMwLRN3U3Z3Wzv+/rcCwgXpEgVpHcCCigoEuwYjb13jUaNJfYaozGxpveyqZre2256sr299l3QZPM2O/PezPtzv+EPhpnzu+c737nccz08fl8vXBjwwWLdXyZ/+B8W1sP79dkX+vu9Zr82xQPr+gH70ivvvff+B1P/Kwrr8fKuS7IzZ+rrz0jPf4jFYLCYZbG1NTuiUnP3dyzBusjfSBuLRXP3vtu9tZ5AIODxdP6W+NFFHlNyqr4LXFnQlJobXTuzY8mLBazHtFkzdvV6fjx7ka7b7IOG43186MotW44uG63aWZTiWJlVWAKI6TNjp2IwL4hflkMWHWqV3dGVN5/CE3gkHx88nkPhCP2PfBHdyU8OO+poWJW58bPU3Nqx2MW/qgQGO68ZTwLXpNSr4H3bMrQcEglPp/D5FA7lp9GR4ZRgIDSk52dlNvWlRtdOX/IfAtZjbrOAxSPhORzKqW+2crl6catIyOFTwPp6c7RZPP9ocNHewBUhiasKNpagwgfPCRiPBb10bbCI5MPZ0nzzPAcmFrdVH/JBwyn1KYfH6gkR8+P8YsRt4aErVxUUfhYVHR27+Dlg6XyiJRjhocD1M+c1EBFXfFTPp4AMfPCbR25SCaSTQ8mw1tKWMinMjJ32y7NYcJ4bjEMBCm/r7q0wBMH+3Lhy1w6K4VyJlcpjPwiHyEAIDHkqPDtNzJTxGA2CxvvwYWsvEYZgWGmzJGdsATuwl17YxqTKhM4TFjIZDlsf2JDoFsbef5bAy73+CEIC8Ry+VjOAwLAC5tk4YRoGEEqTrgOAypKf9CSziIriFEdDYlbmxpLc1NipT1NYfl5G4qF9w+GbNAf94SIF0WazCWNYcgp+84F/MJlMmo5FmCu2siHFTlCG/ILCmr7c1OmTJ+F9vViGdh4AbCZVC4iHkVaRyKb1c/JxSbtPAUCqZvCccyE5cWIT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">
+<meta name="description" content="Install local session capture to record your Claude Code and Codex sessions for Originator test hackathon.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;700&family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens follow the leaderboard page, which follows the gyms.sh method page, dark only. */
+  :root {
+    color-scheme: dark;
+    --bg: #0a0a0a; --fg: #fafafa; --card: #1c1e22;
+    --soft: rgb(250 250 250 / 72%); --muted: rgb(250 250 250 / 52%); --faint: rgb(250 250 250 / 32%);
+    --primary: #70c3ff; --primary-fg: #0b0b0c;
+    --border: rgb(140 150 165 / 16%); --border-strong: rgb(140 150 165 / 26%);
+    --amber: #fbbf24;
+    --sans: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+    --mono: "Google Sans Code", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    margin: 0; min-height: 100vh;
+    color: var(--fg); font-family: var(--sans); font-size: 1rem; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Faint 28px grid and a blue glow from the top left, faded out toward the bottom. */
+  .atmosphere { position: relative; isolation: isolate; }
+  .atmosphere::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(180deg, transparent 0, transparent 55%, var(--bg) 100%),
+      linear-gradient(to right, #ffffff05 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(to bottom, #ffffff05 1px, transparent 1px) 0 0 / 28px 28px,
+      radial-gradient(ellipse 75% 60% at 14% -12%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 68%),
+      radial-gradient(ellipse 40% 35% at 92% 4%, color-mix(in srgb, #1c35b1 22%, transparent), transparent 70%);
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { display: flex; align-items: center; gap: 10px; max-width: 880px; margin: 0 auto; padding: 22px 16px 0; font-weight: 600; letter-spacing: -.01em; }
+  header img { width: 28px; height: 28px; }
+  header .nav { margin-left: auto; font-family: var(--mono); font-size: .8rem; font-weight: 400; padding: 7px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--fg); }
+  header .nav:hover { text-decoration: none; box-shadow: inset 0 0 0 1px var(--primary); }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 16px 72px; }
+  .eyebrow { font-family: var(--mono); font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; color: var(--primary); }
+  h1 { margin: 10px 0 14px; font-size: clamp(2.1rem, 6vw, 3.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -.025em; }
+  h1 .accent { color: var(--primary); }
+  h2 { margin: 44px 0 12px; font-size: 1.35rem; letter-spacing: -.01em; }
+  .lede { max-width: 60ch; margin: 0 0 22px; color: var(--soft); font-size: 1.12rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; list-style: none; }
+  .facts li { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 11px; border-radius: 8px; background: rgb(28 30 34 / 72%); box-shadow: inset 0 0 0 1px var(--border); font-size: .85rem; color: var(--soft); }
+  .facts b { font-family: var(--mono); font-weight: 400; font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; color: var(--primary); }
+  .label { margin: 0 0 10px; font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .command { display: flex; align-items: center; gap: 12px; padding: 16px 16px 16px 20px; border-radius: 12px; background: linear-gradient(rgb(250 250 250 / 4.5%), rgb(250 250 250 / 1.2%)), rgb(10 10 10 / 85%); box-shadow: inset 0 0 0 1px var(--border-strong), 0 24px 48px -28px rgb(0 0 0 / 85%); }
+  .command code { flex: 1; overflow-x: auto; white-space: nowrap; font-family: var(--mono); font-size: .95rem; color: var(--fg); }
+  .command code .prompt { color: var(--faint); user-select: none; }
+  .copy { flex: none; border: 0; border-radius: 8px; padding: 9px 14px; background: var(--primary); color: var(--primary-fg); font: 600 .88rem var(--sans); cursor: pointer; box-shadow: 0 8px 24px -8px rgb(112 195 255 / 80%); }
+  .copy:active { transform: translateY(1px); }
+  ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+  ol.steps li { counter-increment: step; position: relative; padding: 14px 0 14px 3rem; border-top: 1px solid var(--border); color: var(--soft); }
+  ol.steps li:first-child { border-top: 0; }
+  ol.steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 15px; font-family: var(--mono); font-size: .8rem; color: var(--primary); }
+  ol.steps strong { color: var(--fg); font-weight: 600; }
+  ol.steps li.warn { margin: 4px 0; padding-right: 14px; border: 1px solid rgb(245 158 11 / 55%); border-radius: 12px; background: rgb(245 158 11 / 7%); }
+  ol.steps li.warn + li { border-top: 0; }
+  ol.steps li.warn::before { left: 14px; color: var(--amber); }
+  ol.steps li.warn strong { color: var(--amber); }
+  .note { margin: 28px 0 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--primary); color: var(--soft); font-size: .95rem; }
+  code.inline { white-space: nowrap; font-family: var(--mono); font-size: .88em; padding: 1px 6px; border-radius: 6px; background: rgb(250 250 250 / 7%); box-shadow: inset 0 0 0 1px var(--border); color: var(--fg); }
+  footer { margin-top: 56px; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 560px) { .command { flex-direction: column; align-items: stretch; } }
+  /* Registration form. */
+  form.register { display: grid; gap: 16px; padding: 22px; border-radius: 14px; background: rgb(28 30 34 / 60%); box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .field { display: grid; gap: 6px; }
+  .field span { font-family: var(--mono); font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .field input { font: 1rem var(--sans); color: var(--fg); background: rgb(10 10 10 / 85%); border: 0; border-radius: 8px; padding: 11px 12px; box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .field input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--primary); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .consent { padding: 16px 18px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--border); }
+  .consent dl { display: grid; grid-template-columns: 9rem 1fr; gap: 6px 14px; margin: 0 0 12px; font-size: .9rem; }
+  .consent dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--primary); padding-top: 3px; }
+  .consent dd { margin: 0; color: var(--soft); }
+  @media (max-width: 560px) { .consent dl { grid-template-columns: 1fr; } }
+  .consent p { margin: 0 0 12px; color: var(--soft); font-size: .92rem; }
+  .tick { display: flex; gap: 10px; align-items: flex-start; color: var(--fg); font-weight: 600; }
+  .tick input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--primary); }
+  .submit { justify-self: start; border: 0; border-radius: 8px; padding: 11px 18px; background: var(--primary); color: var(--primary-fg); font: 600 .95rem var(--sans); cursor: pointer; }
+  .submit:disabled { opacity: .5; cursor: default; }
+  .error { margin: 0; color: #ff7a7a; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body class="atmosphere">
+<header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAADAFBMVEVMaXEVP3wffueXu8pgqfdWirjZ+P4GBgsiOEgYOGRJvPar5Pp32vBQrPlIk/iMzNchgvouoPgVZuYRZ7QYlNk5kMUPRpWq6fPV9/jm8fIueZZIqd4NN3YuceMSUrk1hKEDVvx7xf538f8uibQQPXln5/vP+v7N8PjR5+wwlefx/f4zm+1blbGH8v5rmbI4drSOqreg8OB12/K52s3C5u89ntkAQ3wASYAAQXMAM2wANnAAMmkBQXgAN2wAPXAAQIUALmUAhr4AMn8AM4wAMnAAPpMATnAAMYYAPoAAPXQAMmUAT4wAOXAARm8AL18ANHUCbq0AOXMAPGsBV50AOogANpQANHoBOXcAUYQAPXcAPowAOq0AR3cBSIgAN5wAgsIBTJ4AOaYAg7YAXp4Cb7YAVZUCRo8AQm0AkMUBVY8AOIEAjb4BXIwAOGgAergBTpYAn88BibcASJcAru+E2/+66f8CWoTi/P8EZYUBQZgAPHsAseIAQMsDpNUAn+YAeMECT3cBeKaS4P8BktcAntsARKADxPcAt+oAOaE8suKg4/8ATqcAqd0Avu8KzP4AUX4GX5Rw1v8AZ48AVqwAic0AQqkAWHcBqeMBmM33//8CYKQAkc9f1P3K9P4DULUAI2IAbKUAmMUCZq420v4fa50gf64AOWQCaJ4EYnjS+/4ulrkAQ7k+n8oAfstP0f0gzv8tdNd42v8GvPpLp/EKhaQAK1c+htEuuf0NctoETd+T0/Ahfb8XVJwAKXoEX7ZGyv8FbJUtkuQUUqkEbsMBdIlHl+Os7v8HVcAugr8BRGUjkcgDHEdo1v8AdpUhoeIAN74yi/kFVM8wa6/E6vcMZctlyfUAIWwAb38CkuUga8VgtvEXnvpbo8Q4c/dmv9waaK0DhpFOibmz+P0/grhbo90AdvFYyv8fuO0AMZgAPbdv0/GW8/cfaPdV5v5OtcNelf15p+Cd0eQDR/YXT34WdcVbrtAtsM8ZvNkxvLYTfq8/mLUtoqKem744d6EA6cEByLDh3tzkAAAA3nRSTlMAJ/oq/hn5AQQT/v6t1vxU/v3+0f5CsrNVjjCuRp6J/fv+9WR5zdi0fsvF7lnla8Zjhnr+xen///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5EApKeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAKz0lEQVR42u3Xd1Ba6RYAcGNMwLRN3U3Z3Wzv+/rcCwgXpEgVpHcCCigoEuwYjb13jUaNJfYaozGxpveyqZre2256sr299l3QZPM2O/PezPtzv+EPhpnzu+c737nccz08fl8vXBjwwWLdXyZ/+B8W1sP79dkX+vu9Zr82xQPr+gH70ivvvff+B1P/Kwrr8fKuS7IzZ+rrz0jPf4jFYLCYZbG1NTuiUnP3dyzBusjfSBuLRXP3vtu9tZ5AIODxdP6W+NFFHlNyqr4LXFnQlJobXTuzY8mLBazHtFkzdvV6fjx7ka7b7IOG43186MotW44uG63aWZTiWJlVWAKI6TNjp2IwL4hflkMWHWqV3dGVN5/CE3gkHx88nkPhCP2PfBHdyU8OO+poWJW58bPU3Nqx2MW/qgQGO68ZTwLXpNSr4H3bMrQcEglPp/D5FA7lp9GR4ZRgIDSk52dlNvWlRtdOX/IfAtZjbrOAxSPhORzKqW+2crl6catIyOFTwPp6c7RZPP9ocNHewBUhiasKNpagwgfPCRiPBb10bbCI5MPZ0nzzPAcmFrdVH/JBwyn1KYfH6gkR8+P8YsRt4aErVxUUfhYVHR27+Dlg6XyiJRjhocD1M+c1EBFXfFTPp4AMfPCbR25SCaSTQ8mw1tKWMinMjJ32y7NYcJ4bjEMBCm/r7q0wBMH+3Lhy1w6K4VyJlcpjPwiHyEAIDHkqPDtNzJTxGA2CxvvwYWsvEYZgWGmzJGdsATuwl17YxqTKhM4TFjIZDlsf2JDoFsbef5bAy73+CEIC8Ry+VjOAwLAC5tk4YRoGEEqTrgOAypKf9CSziIriFEdDYlbmxpLc1NipT1NYfl5G4qF9w+GbNAf94SIF0WazCWNYcgp+84F/MJlMmo5FmCu2siHFTlCG/ILCmr7c1OmTJ+F9vViGdh4AbCZVC4iHkVaRyKb1c/JxSbtPAUCqZvCccyE5cWITmU0lUVFjL00Arx5MFhDwqMARmZw/KhQKSCQSITxOcTAjefupq0wazaCWsii3xXIlBDbhOomaktSSyRTeGT0ko9MJoAgUXGPG5hiFAicS4XCISFBqjtl+czeTJlUbdBIR4zYkdKcAOrLns5K+/RMpvHywVU4n2BAA+A/VbQ6LUQQH++OAYIuouFo3AADdXUM2jc2/LRaAFNrCQUNmFvb0RIEU3EBLq4wgQhvRx//Ygc2lYXCwv0ZDxCEIvrrZBRjUagNNznOeg1x78F25tiCzcGPTjtqprhQWHG6NF/njwL2Ex40YUcDfL7lIg0PYCKPFuE/PpKnV6myaTHnmokkOwZb1vpX5WQWZmZlNPR+5+7C7lejniqdDXwa07LRo/CoqAMBmE0m94bfs4AzU6js0qlK2PS0eBQLX5WdlZRUUFG7qcLXCH28dUhDRcLoA+ntjZ6kluaIiBgA4IpF9yrFvK1NnUGdLmVQ5eduglqU1rQ9fl792FVhZWTUvuYAn7Qy6D54ukMmU2+0/xYUVtbfHFSX744gQ9HXivqtMnc6go4F+Zgn2BaDAirT0tWvzwcr64hVXES+0M+k+dAHVapUFbuuOC4tpPxsXAwAcBBEXXvqGJtUZpDQqVcC27s4hc8UBKJCfnwjW2rdcfdDfTAUAVUKTbAutv9UeFncWAH4ugH54+YBKqtOBHcgEPBa1xm6vNm5IS09PT0xcCVbPNLQTvVq2CXzoNJ1URXUgA2dj4s7uLa2YADrjvOy6bLADmYBAYMkuGCeBlSsrGxoavkCL4J3TK5DhqTq1QUrdufPUtfa9e4+iQDAABJ3yXLEBLaGMTiBA1oFj9sakNWlpaZWVlQ0hoQ2Js9A9LJzjT5PR1McNUiv3cN3PpdeupaAAWsX45sYvt7vOQEAnCJWS3T3VAFiHrpCQ0NCQSlcRFnjG3ZHqjicYJFZJJ6O77RcAxG66MtqVLXUlIFQynH1G44Y1YKHhDkdoyEO0E94ZGqUZDAkJOomEelh0y3Rtc0qcn5+fC8DPmPEEBQQoEB8hOb3BuGHDihUrfH19HYEOh+9Db7QI5y4zQfxxKQB+DLrZtteR0j4J0LsvzswAfQxKKASAqv/Yng1JSeEoEBgY6PA9vRTdg+f8rdnDCWqpiqEq3iDvjgtNqQCAn4YIsazNg6nVGRI5eFbylCy9ed6MPUlGY3j4U2AR+q/6+lDvnYS7OqmTYWZdpF/SBLaB6/slayCIrKLWzLjktMpdCZDz7Lv69hgD1ge4AYevI+cTFPC+eJlGZqh02U6nZFfX8oBSEyihXzIM4hm0KxdHyCwhjydUxqvKTIdzkxqDqgPQPQAg1JHzB9cN+fGDq3KyxFCeERFRfEL1CFZowH9KMkwmqzLKW2pKmiEAKONZEWWmg6nhQaYgF+DrGxoyAWA+ub2LeUhVXp6hj7BeuPsIholIcLAGBgmU55Hvz7vCYgtBAuQ8selgrtFicQOhIeAsc952PxxrLlcfcqrV5Xn6iBbPvZ1sIoK4ga486Mq9N7XonwPLnGcSj+4P0HJdAOiiysoQN+CB+fNXObSM4a6uujI9cd7PPwiVCIIQwQ6cB8QKbtWOb5VsJUTWi01iY1QA7AJCQirTwf2Us2hiPig5UWb4KiHhQF5E/MHxlk4bgoBLqhgZe8JgykhtLlcTD5n1drF4+45JYB16T+fPmDLxfFxyOUc9/NVwnd4MiebVPQq28dgQWcLQh8fA7OKq6M54iByht5fZywbb3ACIj8wqyKrxnhwRovvHE944iQLClmN7Ovk2NkuiYhSnFEFK4khVrhnWuoGNFjeQlh65qXDjpreeTpKLH185fvJkXZ6ZSKScHvxO0SoEJTTvDNMoeRZLVWy3yqzX55WZtz+EUGDFGpBAYU3Ujk+fTSmfPv72uPiAnsXGscM67uXw5RIGQ1EKs5QkO/xtVWxjBIjP4+5p4rmAdasjN4Fpp2TWszlpWt+Tg2pTBhFhK+mPqn4Y5UgY5rAYMllOcoYd6Zg+EmHPq4vg7jrmBtIA0BQVtX/Rs1EH85fHf00o17IQdjyZeaPjB7EcKi3TMqwkUnnRlq/BJpx6vVbfk4RDgTXpANgR9fn950at2W98mcBQIkoyo1x/459eSrg9SMWQ2+LLRPwjl6ZXBURoteMP7WgNjGtWA6AnqmfW88Oe1+XDx5UIi6Hu0t1s+tdjeZwf2UpqNYj5nNYjY9GxYm7ZnEE2DFuCjGko8Pngfe/n5kUs1str3CBklSckaPm3Wr6fI1TEC0m2BA2fY0OOdETXGuf2faNQcE3VAIgEgPu58kth2ptvDmXLncNdwcR6r+sL+zkQiWQo43N8BBIyJzZ37LtBbpDFYqpOOgeAz1fX/mruxk7zuuGZR84wH5LL65+MLzwtsBGGET5eYNUxNNra1Nr12mqxydSYdC4ysulc9NRfz+1Y7Jz7c66aEZZEzjty/cDQfv14EYcktKoYkCZ5fkdUbI4pSCxuTFoduXH12GLMC8f+175fuC+GqRNwOEeaH5zc36vFEQRWFg/h7jk97W+xsTeOGdcb0yIzT79w6ne/OMz+fnCfGIYzuuyWE8P9Mwa2mlXkA0Oes8Fb1NSPOmL39927N/PGLCwG85uvLlOWRaWOeA3s8nwd6/3aGw/mnphzov/DpWjFMB7ef5r17ruvvP3bbz4Tbz/eU5ai4zTG9fXVV6dgJ6dK93UxmN9fbf+f699S6sXQLCii9wAAAABJRU5ErkJggg==" alt="">Originator</header>
+<main>
+  <div class="eyebrow">Originator test hackathon</div>
+  <h1>Record your agent <span class="accent">sessions</span></h1>
+  <p class="lede">Register, run one command, then work as usual. Your Claude Code and Codex sessions on this machine get recorded.</p>
+
+  <ul class="facts">
+    <li><b>macOS</b>Apple Silicon and Intel</li>
+    <li><b>Linux</b>x64 and arm64</li>
+  </ul>
+
+  <h2>1. Register</h2>
+  <form class="register" id="register" novalidate>
+    <div class="row">
+      <label class="field"><span>Email you registered for the hackathon with</span><input id="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label class="field"><span>Event code from the organisers</span><input id="code" type="text" autocomplete="off" required></label>
+    <div class="consent">
+      <dl>
+        <dt>Recorded</dt><dd>Every Claude Code and Codex session you start from now on, until you uninstall lsc. That covers the transcript, snapshots of the project folder, files outside the project that the agent read, wrote or named, folders on servers it reached over ssh, big files such as datasets and model weights, commands you type in zsh inside the project, and your agent setup such as CLAUDE.md, skills and settings. Agent commands run traced, so lsc sees which files they open.</dd>
+        <dt>Never recorded</dt><dd>Your home folder as a whole, ~/.ssh, ~/.aws, keychains, browser profiles and password managers. Secrets inside the project get masked.</dd>
+        <dt>Where it goes</dt><dd>Your machine first, then Originator's private storage after each turn.</dd>
+        <dt>Used for</dt><dd>Your leaderboard score. Originator owns the recordings, you keep your project and code. Once anonymised, Originator and its research partners use them to study coding agents and build evaluations, and Originator may sell or license them to AI labs, who may train and evaluate models on them.</dd>
+        <dt>Leaderboard</dt><dd>Shows a random name and your score, never your email or your sessions. Originator gets your email and scores for prizes.</dd>
+        <dt>Expert Network</dt><dd>Optional. If you join, your LinkedIn goes with your email, and Originator shares your name and job title with AI labs.</dd>
+        <dt>How to stop</dt><dd>Run lsc uninstall. Add --purge to delete the data on this machine too.</dd>
+      </dl>
+      <p>The summary is a guide. The <a href="TERMS.html" target="_blank">full terms</a> are what you accept.</p>
+      <label class="tick"><input id="terms" type="checkbox"> I agree to the terms.</label>
+    </div>
+    <div class="consent">
+      <label class="tick"><input id="network" type="checkbox"> Join the Originator Expert Network (optional)</label>
+      <p style="margin-top:8px">Originator shares members' names and job titles with the frontier AI labs it works with, so their teams can see your expertise, and may contact you about paid research work. You can leave anytime, the full terms say how.</p>
+      <label class="field" id="linkedin-field" hidden><span>Your LinkedIn profile</span><input id="linkedin" type="url" placeholder="https://www.linkedin.com/in/your-name"></label>
+    </div>
+    <p class="error" id="error" hidden></p>
+    <button class="submit" id="submit" type="submit">Register and get your install command</button>
+  </form>
+
+  <div id="install" hidden>
+    <h2>2. Install</h2>
+    <p class="label">Your install command</p>
+    <div class="command">
+      <code id="line"></code>
+      <button class="copy" type="button">Copy</button>
+    </div>
+    <ol class="steps">
+      <li><strong>Paste it in a terminal</strong> on the machine where your agent runs, your laptop or a VM. It asks nothing.</li>
+      <li><strong>Start a new session.</strong> Sessions that were already open don't count. The next steps open in your browser.</li>
+      <li class="warn"><strong>Using Codex? Approve the hooks.</strong> Codex CLI, run <code class="inline">/hooks</code> inside <code class="inline">codex</code> and trust the lsc hooks. Codex app, select Review hooks in the composer. Until then Codex sessions don't count.</li>
+      <li><strong>Check anytime.</strong> <code class="inline">lsc status</code> lists your recorded sessions. <code class="inline">lsc uninstall</code> stops recording.</li>
+    </ol>
+  </div>
+
+  <p class="note">Only Claude Code and Codex on the machine where you install count. Cloud sessions, Claude chats, Cowork, Cursor and other agents don't. Can't install? <a href="https://session-upload.originator.inc/hackathon/upload">Upload your sessions</a> with the event code.</p>
+
+  <footer>Local session capture by Originator, for the Originator test hackathon.</footer>
+</main>
+<script>
+  const REGISTER_URL = "https://session-upload.originator.inc/hackathon/register/api/register"
+  const TERMS_SHA256 = "eb21c778a81361206b1a0945deaf3caf475ee5698182ef8acb701add5c321134"
+  const BASE = "https://originator-inc.github.io/hackathon-lsc/testjeremie"
+  const $ = id => document.getElementById(id)
+  const network = $("network"), linkedinField = $("linkedin-field"), error = $("error"), submit = $("submit")
+  network.addEventListener("change", () => { linkedinField.hidden = !network.checked })
+  const fail = text => { error.textContent = text; error.hidden = false }
+  // Single quotes for the shell, so no value is read as code.
+  const quote = value => "'" + value.replace(/'/g, "'\\''") + "'"
+  const linkedinUrl = raw => {
+    const m = /linkedin\.com\/in\/([^/?#\s]+)/i.exec(raw)
+    return m ? "https://www.linkedin.com/in/" + m[1] : undefined
+  }
+  $("register").addEventListener("submit", async event => {
+    event.preventDefault()
+    error.hidden = true
+    const email = $("email").value.trim().toLowerCase(), code = $("code").value.trim()
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter your email.")
+    // Registration takes only letters, digits, dots and hyphens around the @ (FAC-4646), so no two emails share an upload folder.
+    if (!/^[a-z0-9-][a-z0-9.-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) return fail("Use an email with only letters, digits, dots and hyphens, not starting with a dot. Addresses with + or _ cannot register, use another address.")
+    if (!code) return fail("Enter the event code the organisers gave you.")
+    if (!$("terms").checked) return fail("Tick the terms to register.")
+    let linkedin
+    if (network.checked) {
+      linkedin = linkedinUrl($("linkedin").value)
+      if (!linkedin) return fail("Give your LinkedIn profile address, such as https://www.linkedin.com/in/your-name.")
+    }
+    submit.disabled = true
+    let answer
+    try {
+      answer = await fetch(REGISTER_URL, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ code, email, linkedin: linkedin ?? null, expertNetwork: network.checked, termsSha256: TERMS_SHA256 }),
+      })
+    } catch {
+      submit.disabled = false
+      return fail("Registration could not be reached. Try again in a minute.")
+    }
+    submit.disabled = false
+    if (answer.status === 401) return fail("That event code does not open a hackathon that is running.")
+    if (answer.status === 409) return fail("The terms changed. Reload this page and register again.")
+    if (answer.status === 429) return fail("Too many tries. Wait a minute and try again.")
+    if (answer.status === 400) return fail("Registration refused this email. Use one with only letters, digits, dots and hyphens.")
+    if (!answer.ok) return fail("Registration failed. Try again in a minute.")
+    const body = await answer.json()
+    const env = ["LSC_IDENTITY=" + quote(body.identity), "LSC_PARTICIPANT=" + quote(body.email ?? email), "LSC_EXPERT_NETWORK=" + (network.checked ? "yes" : "no")]
+    if (linkedin) env.push("LSC_LINKEDIN=" + quote(linkedin))
+    env.push("LSC_EVENT_CODE=" + quote(code), "LSC_ACCEPT_TERMS=yes")
+    $("line").textContent = "curl -fsSL " + BASE + "/install.sh | " + env.join(" ") + " sh"
+    $("install").hidden = false
+    $("install").scrollIntoView({ behavior: "smooth" })
+  })
+  for (const button of document.querySelectorAll(".copy")) {
+    button.addEventListener("click", async () => {
+      const text = button.previousElementSibling.textContent
+      try {
+        await navigator.clipboard.writeText(text)
+        button.textContent = "Copied"
+      } catch {
+        button.textContent = "Select and copy"
+      }
+      setTimeout(() => { button.textContent = "Copy" }, 1800)
+    })
+  }
+</script>
+</body>
+</html>
